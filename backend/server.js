@@ -1,0 +1,17 @@
+const express =require("express");
+const mongoose=require("mongoose");
+const User=require("./src/models/user");
+const app=express();
+app.use(express.json())
+app.get("/",(req,res)=>{
+    res.send("Created Successfully");
+});
+app .post("/user",async(res,req)=>{
+    const data=req.body;
+})
+app.listen(5000,()=>{
+    mongoose.connect("mongodb://localhost:27017/Sunitha")
+    .then(console.log("MongoDB Connected"))
+    .catch(err=>console.log(err));
+    console.log("server started at 5000");
+});
